@@ -3,75 +3,75 @@
 Я нарешал на **<Вставьте число>**
 
 ## 4. Готовый инструмент на localhost
+- `initialize`:  
 
-- `initialize`:\ 
+⚡➜ ~ curl -i -X POST http://127.0.0.1:8000/mcp -H "Content-Type: application/json" -d @init.json  
+⚡➜ ~ cat init.json  
+{  
+    "jsonrpc": "2.0",  
+    "id": 1,  
+    "method": "initialize",  
+    "params": {  
+      "protocolVersion": "2025-11-25",  
+      "capabilities": {},  
+      "clientInfo": {"name": "curl-client", "version": "1.0"}  
+    }  
+}  
 
-⚡➜ ~ curl -i -X POST http://127.0.0.1:8000/mcp -H "Content-Type: application/json" -d @init.json \
-⚡➜ ~ cat init.json
-{
-    "jsonrpc": "2.0",
-    "id": 1,
-    "method": "initialize",
-    "params": {
-      "protocolVersion": "2025-11-25",
-      "capabilities": {},
-      "clientInfo": {"name": "curl-client", "version": "1.0"}
-    }
-}
-\
-- `notifications/initialized`: моя команда и HTTP-статуc:\
-⚡➜ ~ cat notif_init.json
-{
-    "jsonrpc": "2.0",
-    "method": "notifications/initialized"
-}\
-⚡➜ ~ curl -i -X POST http://127.0.0.1:8000/mcp -H "Content-Type: application/json" -d @notif_init.json                        
-HTTP/1.1 202 Accepted
-date: Fri, 18 Dec 2026 11:20:38 GMT
-server: uvicorn
-content-type: application/json
-content-length: 0
-\
-- `tools/list`: моя команда и ответ\
-⚡➜ ~ curl -i -X POST http://127.0.0.1:8000/mcp -H "Content-Type: application/json" -d @tools_list.json
-HTTP/1.1 200 OK
-date: Fri, 18 Dec 2026 11:31:53 GMT
-server: uvicorn
-content-type: application/json
-content-length: 334
+- `notifications/initialized`: моя команда и HTTP-статуc:  
+⚡➜ ~ cat notif_init.json  
+{  
+    "jsonrpc": "2.0",  
+    "method": "notifications/initialized"  
+}  
+⚡➜ ~ curl -i -X POST http://127.0.0.1:8000/mcp -H "Content-Type: application/json" -d @notif_init.json  
+HTTP/1.1 202 Accepted  
+date: Fri, 18 Dec 2026 11:20:38 GMT  
+server: uvicorn  
+content-type: application/json  
+content-length: 0  
 
-{"jsonrpc":"2.0","id":2,"result":{"tools":[{"description":"Проверить связь с сервером","inputSchema":{"properties":{},"type":"object","title":"pingArguments"},"name":"ping","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"pingOutput"}}]}}%
-\
-⚡➜ ~ cat tools_list.json
-{
-    "jsonrpc": "2.0",
-    "id": 2,
-    "method": "tools/list",
-    "params": {}
-}
+- `tools/list`: моя команда и ответ  
+⚡➜ ~ curl -i -X POST http://127.0.0.1:8000/mcp -H "Content-Type: application/json" -d @tools_list.json  
+HTTP/1.1 200 OK  
+date: Fri, 18 Dec 2026 11:31:53 GMT  
+server: uvicorn  
+content-type: application/json  
+content-length: 334  
 
-- `tools/call`: моя команда и ответ\
-⚡➜ ~ curl -i -X POST http://127.0.0.1:8000/mcp -H "Content-Type: application/json" -d @ping.json
-HTTP/1.1 200 OK
-date: Fri, 18 Dec 2026 11:29:37 GMT
-server: uvicorn
-content-type: application/json
-content-length: 131
+{"jsonrpc":"2.0","id":2,"result":{"tools":[{"description":"Проверить связь с сервером","inputSchema":{"properties":{},"type":"object","title":"pingArguments"},"name":"ping","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"pingOutput"}}]}}%  
 
-{"jsonrpc":"2.0","id":4,"result":{"content":[{"text":"pong","type":"text"}],"isError":false,"structuredContent":{"result":"pong"}}}%
-\
-⚡➜ ~ cat ping.json
-{
-    "jsonrpc": "2.0",
-    "id": 4,
-    "method": "tools/call",
-    "params": {
-        "name":"ping"
-    }
-} 
+⚡➜ ~ cat tools_list.json  
+{  
+    "jsonrpc": "2.0",  
+    "id": 2,  
+    "method": "tools/list",  
+    "params": {}  
+}  
 
-- На что я посмотрел в `inputSchema`, чтобы выбрать аргументы:\
+- `tools/call`: моя команда и ответ  
+⚡➜ ~ curl -i -X POST http://127.0.0.1:8000/mcp -H "Content-Type: application/json" -d @ping.json  
+HTTP/1.1 200 OK  
+date: Fri, 18 Dec 2026 11:29:37 GMT  
+server: uvicorn  
+content-type: application/json  
+content-length: 131  
+
+{"jsonrpc":"2.0","id":4,"result":{"content":[{"text":"pong","type":"text"}],"isError":false,"structuredContent":{"result":"pong"}}}%  
+
+⚡➜ ~ cat ping.json  
+{  
+    "jsonrpc": "2.0",  
+    "id": 4,  
+    "method": "tools/call",  
+    "params": {  
+        "name":"ping"  
+    }  
+}  
+
+- На что я посмотрел в `inputSchema`, чтобы выбрать аргументы:  
 в поле properties пустой объект {} и отсутствует поле required, значит инструмент ping не требует никаких аргументов, поэтому в tools/call достаточно передать только "name": "ping"
+
 ## 6. Поиск аудитории на localhost
 
 - Вывод тестов:
