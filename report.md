@@ -5,7 +5,14 @@
 ## 4. Готовый инструмент на localhost
 - `initialize`:  
 
-⚡➜ ~ curl -i -X POST http://127.0.0.1:8000/mcp -H "Content-Type: application/json" -d @init.json  
+⚡➜ ~ curl -i -X POST http://127.0.0.1:8000/mcp -H "Content-Type: application/json" -d @init.json   
+HTTP/1.1 200 OK
+date: Fri, 18 Dec 2026 12:35:11 GMT
+server: uvicorn
+content-type: application/json
+content-length: 275
+
+{"jsonrpc":"2.0","id":1,"result":{"capabilities":{"prompts":{"listChanged":false},"resources":{"listChanged":false,"subscribe":false},"tools":{"listChanged":false}},"protocolVersion":"2025-11-25","serverInfo":{"name":"Клубное расписание","version":"0.1.0"}}}%   
 ⚡➜ ~ cat init.json  
 {  
     "jsonrpc": "2.0",  
@@ -74,9 +81,68 @@ content-length: 131
 
 ## 6. Поиск аудитории на localhost
 
-- Вывод тестов:
-- Список инструментов после регистрации поиска:
-- Мои вызовы для `orbit` и `ORBIT` и оба результата:
+- Вывод тестов:  
+⚡➜ starter (US main) python3 -m unittest discover -s tests -v
+test_all_clubs (test_lookup.LookupTests.test_all_clubs) ... ok
+test_lookup_is_case_sensitive (test_lookup.LookupTests.test_lookup_is_case_sensitive) ... ok
+test_unknown_club (test_lookup.LookupTests.test_unknown_club) ... ok
+test_ping (test_ping.PingTests.test_ping) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+
+- Список инструментов после регистрации поиска:  
+⚡➜ ~ curl -i -X POST http://127.0.0.1:8000/mcp -H "Content-Type: application/json" -d @tools_list.json
+HTTP/1.1 200 OK
+date: Fri, 18 Dec 2026 12:26:30 GMT
+server: uvicorn
+content-type: application/json
+content-length: 767
+
+{"jsonrpc":"2.0","id":2,"result":{"tools":[{"description":"Проверить связь с сервером","inputSchema":{"properties":{},"type":"object","title":"pingArguments"},"name":"ping","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"pingOutput"}},{"description":"Найти аудиторию клуба по точному идентификатору","inputSchema":{"properties":{"club_id":{"title":"Club Id","type":"string"}},"required":["club_id"],"type":"object","title":"lookup_club_roomArguments"},"name":"lookup_club_room","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"lookup_club_roomOutput"}}]}}%  
+- Мои вызовы для `orbit` и `ORBIT` и оба результата:  
+⚡➜ ~ curl -i -X POST http://127.0.0.1:8000/mcp -H "Content-Type: application/json" -d @club_id.json
+HTTP/1.1 200 OK
+date: Fri, 18 Dec 2026 12:24:41 GMT
+server: uvicorn
+content-type: application/json
+content-length: 135
+
+{"jsonrpc":"2.0","id":5,"result":{"content":[{"text":"Б-204","type":"text"}],"isError":false,"structuredContent":{"result":"Б-204"}}}%       ⚡➜ ~ cat club_id.json                                                                              
+{
+    "jsonrpc": "2.0",  
+    "id": 5,  
+    "method": "tools/call",  
+    "params": {  
+        "name":"lookup_club_room",
+        "arguments":{
+            "club_id":"orbit"
+        }
+    }
+}  
+⚡➜ ~ curl -i -X POST http://127.0.0.1:8000/mcp -H "Content-Type: application/json" -d @club_id.json   
+HTTP/1.1 200 OK
+date: Fri, 18 Dec 2026 12:30:08 GMT
+server: uvicorn
+content-type: application/json
+content-length: 175
+
+{"jsonrpc":"2.0","id":5,"result":{"content":[{"text":"Клуб не найден","type":"text"}],"isError":false,"structuredContent":{"result":"Клуб не найден"}}}%
+⚡➜ ~ cat club_id.json
+{
+    "jsonrpc": "2.0",  
+    "id": 5,  
+    "method": "tools/call",  
+    "params": {  
+        "name":"lookup_club_room",
+        "arguments":{
+            "club_id":"ORBIT"
+        }
+    }
+}
+  
 
 ## 8. Контейнер на ВМ
 
