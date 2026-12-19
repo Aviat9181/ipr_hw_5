@@ -1,6 +1,6 @@
 # Отчет по ДЗ 5
 
-Я нарешал на **<Вставьте число>**
+Я нарешал на **8**
 
 ## 4. Готовый инструмент на localhost
 - `initialize`:  
@@ -147,8 +147,30 @@ content-length: 175
 ## 8. Контейнер на ВМ
 
 - Мои команды сборки и запуска:
+docker build -t my-server .   
+docker run -p 8000:8000 my-server  
 - Вывод одного сеанса на ВМ: `docker ps`, список инструментов и вызов поиска с результатом:
+(.venv) ⚡➜ starter (US main) docker ps          
+CONTAINER ID   IMAGE       COMMAND              CREATED          STATUS          PORTS                                         NAMES
+f8ede67d2669   my-server   "python server.py"   37 seconds ago   Up 37 seconds   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp   interesting_chatelet
 
+⚡➜ IPR_hw_5 (US! main) curl -i -X POST http://127.0.0.1:8000/mcp -H "Content-Type: application/json" -d @tools_list.json
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 13:18:00 GMT
+server: uvicorn
+content-type: application/json
+content-length: 767
+
+{"jsonrpc":"2.0","id":2,"result":{"tools":[{"description":"Проверить связь с сервером","inputSchema":{"properties":{},"type":"object","title":"pingArguments"},"name":"ping","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"pingOutput"}},{"description":"Найти аудиторию клуба по точному идентификатору","inputSchema":{"properties":{"club_id":{"title":"Club Id","type":"string"}},"required":["club_id"],"type":"object","title":"lookup_club_roomArguments"},"name":"lookup_club_room","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"lookup_club_roomOutput"}}]}}%
+
+⚡➜ IPR_hw_5 (US! main) curl -i -X POST http://127.0.0.1:8000/mcp -H "Content-Type: application/json" -d @club_id.json   
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 13:18:43 GMT
+server: uvicorn
+content-type: application/json
+content-length: 135
+
+{"jsonrpc":"2.0","id":5,"result":{"content":[{"text":"Б-204","type":"text"}],"isError":false,"structuredContent":{"result":"Б-204"}}}%     
 ## 10. Вопрос ассистенту
 
 - Название клиента и способ подключения к серверу на ВМ (без секретов):
